@@ -1,0 +1,25 @@
+# Raw data — not redistributed (see data/README.md)
+data/raw_data.csv
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Saved models / state from intermediate runs
+models/
+state/
+*.joblib
