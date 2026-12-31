@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Moe Hasegawa" name="author"/>
+<title>賃金と労働時間を超えて──欧州における労働者の類型と仕事満足度</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:2rem;color:#142035;background:white}
+body {
+  margin: auto;
+  max-width: 1160px;
+  min-width: 560px;
+  padding: 0 5vw 5rem;
+  font-family: "Noto Sans JP", "游ゴシック", YuGothic,
+               "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+               "メイリオ", Meiryo, sans-serif;
+  font-size: 17px;
+  line-height: 1.95;
+  color: #333;
+}
+a{color:#143ee2;text-underline-offset:.2em}
+header{border-top:6px solid #123eff;padding:3rem 0 2rem;border-bottom:1px solid #cdd7e5}
+button{font-family:inherit}
+h1,h2,h3,h4{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.04em;margin:0}
+header p{font-size:1.25em;font-style:italic;margin:1rem 0}
+small,h2{color:#123ed5}
+main{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem}
+aside{position:sticky;top:2rem;align-self:start;padding-top:2rem}
+nav a{display:block;padding:.35em 0;text-decoration:none;font-size:15px;line-height:1.4}
+nav a:hover{text-decoration:underline}
+summary{cursor:pointer;font-weight:bold}
+h2{margin:2.5rem 0 1rem;font-size:1.65em}
+h3{margin-top:2.1rem;font-size:1.25em}
+h4{font-size:1.04em}
+article{min-width:0;overflow-wrap:anywhere}
+figure{margin:2rem 0}
+img{display:block;width:100%;height:auto}
+figure button{background:white;border:0;padding:0;width:100%;cursor:zoom-in}
+figcaption,caption{text-align:left;color:#304b70;font-weight:bold;font-size:15px;line-height:1.45;padding:.8rem 0}
+.scroll{overflow:auto;margin:2rem 0}
+table{border-collapse:collapse;min-width:100%;font-size:14px;line-height:1.45;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+th,td{padding:.55em;border-bottom:1px solid #dae2ee;text-align:left;vertical-align:top}
+thead,.group{background:#eaf0ff;color:#173eaa}
+#table-2 td{text-align:right}
+#table-2 th:first-child{min-width:12rem}
+#table-1 td:nth-child(4),#table-3 td:nth-child(3){min-width:13rem}
+footer{margin-top:3rem;border-top:1px solid #ccd6e5;padding:1em 0}
+dialog{width:96vw;max-width:96vw;border:0;padding:0}
+dialog::backdrop{background:#101b32cc}
+dialog div{overflow:auto;max-height:80vh}
+dialog img{width:auto;max-width:none;margin:auto}
+dialog button{padding:.7rem 1rem;background:#123eff;color:white;cursor:pointer;border:0}
+@media(max-width:850px){main{display:block}aside{position:static}nav{columns:2}nav a{break-inside:avoid}body{font-size:17px}header{padding:2rem 0 1rem}}
+@media print{aside,footer,dialog{display:none}main{display:block}body{font-size:11pt;padding:0}table{font-size:8pt}figure,tr{break-inside:avoid}.scroll{overflow:visible}}
+
+h1{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.5;letter-spacing:0}
+header p{font-style:normal;font-size:1.1rem}
+h2,h3,h4{line-height:1.55}
+table{line-height:1.65}
+#table-1{min-width:36rem}
+#table-3{min-width:32rem}
+#table-2 td, #table-2 thead th{white-space:nowrap}
+#table-3 th:first-child{min-width:7em}
+@media(max-width:850px){nav{columns:1}body{font-size:16px}}
+
+header { padding-top: 1.25rem; }
+.language-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 1.6rem auto;
+  border: 1px solid #123eff;
+  border-radius: 999px;
+  overflow: hidden;
+  font: 600 14px/1.4 "Noto Sans JP", "Yu Gothic", Arial, sans-serif;
+}
+.language-switch > * {
+  display: grid;
+  place-items: center;
+  min-width: 5.5rem;
+  min-height: 2.6rem;
+  padding: .5rem .9rem;
+  color: #123ed5;
+  text-decoration: none;
+}
+.language-switch [aria-current] { background: #123eff; color: white; }
+.language-switch a:hover { background: #edf1ff; }
+.language-switch a:focus-visible { outline: 3px solid #142035; outline-offset: -4px; }
+@media (max-width: 560px) {
+  html[lang="ja"] .language-switch { margin-right: calc(560px - 100vw); }
+}
+@media print { .language-switch { display: none; } }
+</style>
+</head><body id="top">
+<header>
+<div class="language-switch" role="group" aria-label="言語切り替え">
+  <span lang="ja" aria-current="page">日本語</span>
+  <a lang="en" hreflang="en" href="index.html">English</a>
+</div>
+<h1>賃金と労働時間を超えて──欧州における労働者の類型と仕事満足度</h1><p>欧州社会調査を用いた2段階の機械学習アプローチ</p><small>筆者　Moe HASEGAWA</small></header>
+<main><aside><details open=""><summary>目次</summary><nav><a href="#summary">要旨</a><a href="#background">1. 研究の背景</a><a href="#data">2. データ</a><a href="#design">3. 研究設計</a><a href="#results">4. 分析結果</a><a href="#evaluation">5. 評価</a><a href="#reflections">6. 考察と振り返り</a><a href="#references">参考文献</a></nav></details></aside><article>
+<h2 id="summary">要旨</h2>
+<p>本プロジェクトは、欧州社会調査（European Social Survey、以下ESS）のデータを用い、個人の労働条件に関する特徴量から仕事満足度を予測するモデルを構築することを目的とする。基本的には教師あり学習を用いて仕事満足度の予測を行うが、その前段階として、労働条件の多次元的な構造を教師なし学習により整理する可能性を検討する。これにより、労働条件の複雑な組み合わせを把握するとともに、それらの情報が仕事満足度の予測にどの程度寄与し得るかを探索的に分析する。</p>
+<p>ESS第5ラウンドのデータ（欧州27か国の被雇用者約2万人）にK平均法を適用し、仕事の裁量、労働時間、雇用の安定性、職場でのリスクなどの組み合わせに基づいて、労働者を5つのタイプに分類した。次に、この類型情報を最小二乗法（OLS）による線形回帰、リッジ回帰、ランダムフォレスト、XGBoostといった教師あり学習のモデルに組み込み、11段階で測定した仕事満足度を予測した。</p>
+<p>分析の結果、どのクラスターに属するかという情報だけでは仕事満足度を十分に予測できなかったが、個人レベルの予測変数と組み合わせると、予測性能がわずかに向上した（決定係数R²は約0.11から約0.16に上昇）。この傾向は、二値分類や順序ロジスティック回帰を含め、いずれのモデル仕様と頑健性の検証でも共通していた。2段階の分析を行う主な意義は、予測精度の向上以上に、結果の解釈にある。クラスター別に分析すると、予測変数、特に仕事後の疲労、仕事と家庭生活の葛藤、賃金と仕事満足度との関連の強さに、労働者のタイプによって明確な違いがみられた。全員を一つのモデルで分析するだけでは、こうした違いは見えにくい。</p>
+<h2 id="background">1. 研究の背景</h2>
+<h3>1.1 意義</h3>
+<p>労働者の仕事満足度は、賃金、職場の人間関係、労働時間の長さ、働き方の自律性など、複数の要因によって形成されると考えられる。しかし、これらの要因は相互に関連しており、単一の変数のみで捉えることは必ずしも容易ではない。労働条件の多次元的な組み合わせと仕事満足度との関係を明らかにすることは、労働市場における望ましい労働環境を検討し、労働者のウェルビーイング向上に資する知見を提供する点で意義がある。また、労働条件の組み合わせによって仕事満足度との関係がどう異なるかを把握することは、対象をより的確に絞った労働政策の設計にも役立つ。</p>
+<h3>1.2 先行研究</h3>
+<p>先行研究として、Viñas-Bardolet, Torrent-Sellens, and Guillen-Royo（2020）は、ESSのデータを用いて労働者を知識労働者（knowledge workers）とそれ以外の労働者に分類した上で、二値ロジスティック回帰モデルにより仕事満足度の決定要因を分析している。</p>
+<p>この研究では、知識労働者にとって、賃金よりも裁量やワーク・ライフ・バランスといった非金銭的要因が重要であることが示された。ただし、あらかじめ定義されたカテゴリーに基づいて労働条件を分類する研究設計のため、分析の焦点は知識労働者とそれ以外の労働者の比較に置かれており、労働条件の組み合わせが持つ多次元的な構造については、この研究の射程外となっている。</p>
+<h3>1.3 本プロジェクトのアプローチ</h3>
+<p>本プロジェクトでは、欧州社会調査（ESS）のデータを用い、労働条件や仕事の性質などに関する複数の特徴量から、個人の仕事満足度を予測することを目的とする。</p>
+<p>既存研究では、統計的なアプローチから、知識労働者とそれ以外といった、あらかじめ定義されたカテゴリーに基づく分類が用いられてきた。こうした分類は、特定の理論的関心に基づいて労働者の特性を整理する上で有効である。一方、本研究では、労働条件の組み合わせに着目することで、異なる観点から労働環境を捉えることを試みる。</p>
+<p>そこで本プロジェクトでは、労働条件の組み合わせに基づき、データから労働者の類型を導き出す方法を検討する。その上で、得られた類型と仕事満足度との関係を分析し、労働環境の多次元的な構造を考慮することで予測性能が向上するかを検証する。</p>
+<h2 id="data">2. データ</h2>
+<h3>2.1 データセット</h3>
+<p>欧州社会調査（ESS）は、欧州諸国の個人を対象とする国際的な横断調査であり、労働や雇用を含む幅広いテーマを扱っている。</p>
+<p>本プロジェクトでは、仕事に関する設問が充実しているESS第5ラウンドのデータを用いる。分析対象を雇用されている回答者に絞った結果、複数の国にまたがる約2万人分の個票データが得られた。</p>
+<h3>2.2 主な変数</h3>
+<p>目的変数は仕事満足度であり、0〜10の11段階で測定した値を連続変数として扱う。</p>
+<p>クラスタリングには、労働時間、変則的な勤務時間帯、仕事の裁量、業務上のプレッシャー、雇用の安定性、職場でのリスク、同僚からの支援など、労働条件や仕事の性質の主要な側面を捉える変数を用いる。</p>
+<p>賃金水準やワーク・ライフ・バランスなどの変数はクラスタリングから除き、予測段階で用いる。労働環境の全体的な類型を考慮した上で、これらの要因が仕事満足度と関連しているかを直接検証するためである。</p>
+<p>分析の各段階で用いる特徴量を<a href="#table-1">表1</a>に示す。</p>
+<div aria-label="表1　分析に用いる特徴量" class="scroll" role="region" tabindex="0"><table id="table-1"><caption>表1　分析に用いる特徴量</caption><thead><tr><th scope="col">分類</th><th scope="col">変数名</th><th scope="col">設問</th><th scope="col">内容</th><th scope="col">尺度</th></tr></thead><tbody>
+<tr><th scope="row">目的変数</th><td>stfmjob</td><td>—</td><td>仕事満足度</td><td>0–10</td></tr>
+<tr><th class="group" colspan="5">クラスタリングに用いる変数</th></tr>
+<tr><th scope="row">A. 勤務形態</th><td>wkhtot</td><td>F30</td><td>実労働時間（残業を含む）</td><td>連続</td></tr>
+<tr><th scope="row"></th><td>wrkwe</td><td>G17</td><td>週末勤務の頻度</td><td>1–7</td></tr>
+<tr><th scope="row"></th><td>wrkengt</td><td>G15</td><td>夕方・夜間の勤務</td><td>1–7</td></tr>
+<tr><th scope="row">B. 仕事の性質</th><td>wkdcorga</td><td>F27</td><td>日々の仕事に対する裁量</td><td>0–10</td></tr>
+<tr><th scope="row"></th><td>iorgact</td><td>F28</td><td>組織の方針に対する影響力</td><td>0–10</td></tr>
+<tr><th scope="row"></th><td>vrtywrk</td><td>G26</td><td>仕事の多様性</td><td>1–4</td></tr>
+<tr><th scope="row">C. 仕事上の負担</th><td>jbscr</td><td>G32</td><td>雇用不安</td><td>1–4</td></tr>
+<tr><th scope="row"></th><td>hlthrwk</td><td>G30</td><td>職場での健康・安全上のリスク</td><td>1–4</td></tr>
+<tr><th scope="row"></th><td>nevdnjb</td><td>G35</td><td>時間的なプレッシャー（時間不足）</td><td>1–5</td></tr>
+<tr><th scope="row">D. 職場での支援</th><td>hlpcowk</td><td>G29</td><td>同僚からの支援</td><td>1–4</td></tr>
+<tr><th scope="row">E. 職種と作業内容</th><td>task_grp</td><td>G13</td><td>主な作業内容（5分類、ワンホット化）　管理、対人、知的作業、身体を使う作業、その他</td><td>カテゴリー</td></tr>
+<tr><th scope="row"></th><td>isco_grp</td><td>F33/F34</td><td>職業分類（6分類、ワンホット化）　管理職（1）、専門職・技術職（2〜3）、事務職（4）、サービス・販売職（5）、技能・労務職（6〜8）、単純作業職（9）</td><td>カテゴリー</td></tr>
+<tr><th class="group" colspan="5">予測に用いる変数</th></tr>
+<tr><th scope="row">A. 仕事の性質</th><td>Grspaya</td><td>G56</td><td>賃金総額</td><td>連続</td></tr>
+<tr><th scope="row"></th><td>Wrkctra</td><td>F23</td><td>雇用契約の種類</td><td>カテゴリー</td></tr>
+<tr><th scope="row"></th><td>Jbspv</td><td>F25</td><td>部下の監督責任の有無</td><td>二値</td></tr>
+<tr><th scope="row">B. 社会人口学的属性</th><td>Gndr</td><td>F2</td><td>性別</td><td>二値</td></tr>
+<tr><th scope="row"></th><td>Agea</td><td>F3</td><td>年齢</td><td>連続</td></tr>
+<tr><th scope="row"></th><td>Chldhm</td><td>F12</td><td>同居する子どもの有無</td><td>二値</td></tr>
+<tr><th scope="row"></th><td>Eduyrs</td><td>F15/16</td><td>教育年数</td><td>連続</td></tr>
+<tr><th scope="row">C. ワーク・ライフ・バランス</th><td>Wrywprb</td><td>G46</td><td>余暇に仕事のことを心配する頻度</td><td>1–5</td></tr>
+<tr><th scope="row"></th><td>Trdawrk</td><td>G47</td><td>仕事後の疲労</td><td>1–5</td></tr>
+<tr><th scope="row"></th><td>Jbprtfp</td><td>G48</td><td>仕事による家庭生活への支障</td><td>1–5</td></tr>
+<tr><th scope="row">D. 国固定効果</th><td>cntry</td><td>—</td><td>居住国</td><td>カテゴリー</td></tr>
+</tbody></table></div>
+<h3>2.3 記述統計</h3>
+<p><a href="#table-2">表2</a>に、本研究で用いる主な変数の概要を示す。データはESS第5ラウンドの個票に基づく。被雇用者である回答者のうち、仕事満足度について有効な回答が得られた者に限定した結果、分析対象は欧州27か国の約2万人となった。</p>
+<p>被説明変数である仕事満足度は0〜10の値をとり、平均は7.26である。全体として回答者の仕事満足度は比較的高い。<br/>クラスタリングに用いる労働環境の変数には、回答者間で大きなばらつきがみられる。これには、仕事の裁量、仕事のペースへの影響力、時間的なプレッシャー、雇用の安定性、同僚からの支援、仕事の多様性などが含まれる。</p>
+<div aria-label="表2　データの概要" class="scroll" role="region" tabindex="0"><table id="table-2"><caption>表2　データの概要</caption><thead><tr><th scope="col">変数名</th><th scope="col">回答数</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">最小値</th><th scope="col">最大値</th></tr></thead><tbody>
+<tr><th class="group" colspan="6">目的変数</th></tr>
+<tr><th scope="row">仕事満足度</th><td>20281</td><td>7.26</td><td>1.97</td><td>0.0</td><td>10.0</td></tr>
+<tr><th class="group" colspan="6">クラスタリングに用いる変数（労働条件）</th></tr>
+<tr><th scope="row">実労働時間（残業を含む）</th><td>19470</td><td>40.13</td><td>11.35</td><td>0.0</td><td>168.0</td></tr>
+<tr><th scope="row">週末勤務の頻度</th><td>20135</td><td>2.48</td><td>1.44</td><td>1.0</td><td>7.0</td></tr>
+<tr><th scope="row">夕方・夜間の勤務</th><td>20171</td><td>2.73</td><td>1.99</td><td>1.0</td><td>7.0</td></tr>
+<tr><th scope="row">日々の仕事に対する裁量</th><td>20186</td><td>5.92</td><td>3.40</td><td>0.0</td><td>10.0</td></tr>
+<tr><th scope="row">仕事のペースに対する影響力</th><td>20163</td><td>5.50</td><td>3.43</td><td>0.0</td><td>10.0</td></tr>
+<tr><th scope="row">組織の方針に対する影響力</th><td>20108</td><td>3.64</td><td>3.25</td><td>0.0</td><td>10.0</td></tr>
+<tr><th scope="row">時間的なプレッシャー（時間不足）</th><td>20127</td><td>2.98</td><td>1.13</td><td>1.0</td><td>5.0</td></tr>
+<tr><th scope="row">雇用不安</th><td>19570</td><td>2.75</td><td>1.04</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">職場での健康・安全上のリスク</th><td>20068</td><td>1.81</td><td>0.96</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">同僚からの支援</th><td>20035</td><td>3.08</td><td>0.86</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">仕事の多様性</th><td>20159</td><td>2.86</td><td>0.98</td><td>1.0</td><td>4.0</td></tr>
+<tr><th class="group" colspan="6">予測変数</th></tr>
+<tr><th scope="row">賃金総額</th><td>14768</td><td>8265.79</td><td>23772.16</td><td>0.0</td><td>700000.0</td></tr>
+<tr><th scope="row">雇用契約の種類</th><td>19965</td><td>1.24</td><td>0.55</td><td>1.0</td><td>3.0</td></tr>
+<tr><th scope="row">部下の監督責任の有無</th><td>20228</td><td>1.72</td><td>0.45</td><td>1.0</td><td>2.0</td></tr>
+<tr><th scope="row">性別</th><td>20275</td><td>1.51</td><td>0.50</td><td>1.0</td><td>2.0</td></tr>
+<tr><th scope="row">年齢</th><td>20220</td><td>41.98</td><td>11.75</td><td>15.0</td><td>86.0</td></tr>
+<tr><th scope="row">同居する子どもの有無</th><td>20275</td><td>1.49</td><td>0.50</td><td>1.0</td><td>2.0</td></tr>
+<tr><th scope="row">教育年数</th><td>20151</td><td>13.67</td><td>3.61</td><td>0.0</td><td>77.0</td></tr>
+<tr><th scope="row">職場での健康・安全上のリスク</th><td>20068</td><td>1.81</td><td>0.96</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">余暇に仕事のことを心配する頻度</th><td>20191</td><td>2.70</td><td>1.10</td><td>1.0</td><td>5.0</td></tr>
+<tr><th scope="row">仕事後の疲労</th><td>20189</td><td>2.95</td><td>0.97</td><td>1.0</td><td>5.0</td></tr>
+<tr><th scope="row">仕事による家庭生活への支障</th><td>18589</td><td>2.65</td><td>1.06</td><td>1.0</td><td>5.0</td></tr>
+</tbody></table></div>
+<p>以下の図に、目的変数である仕事満足度と、主要な変数の一つである賃金総額の分布を示す。</p>
+<figure id="figure-1"><button aria-label="図1を拡大" type="button"><img alt="図1　仕事満足度の分布" src="figures/paper/fig01-job-satisfaction.png"/></button><figcaption>図1　仕事満足度の分布</figcaption></figure>
+<figure id="figure-2"><button aria-label="図2を拡大" type="button"><img alt="図2　賃金総額の分布（対数尺度で等間隔に区切った階級）" src="figures/paper/fig02-gross-pay.png"/></button><figcaption>図2　賃金総額の分布（対数尺度で等間隔に区切った階級）</figcaption></figure>
+<p>仕事満足度の分布は左に裾を引いており、回答の多くは7〜9に集中している。</p>
+<p>賃金総額の分布は裾野が広く、明確な山が二つある。ただし、金額の通貨や給与の支払い周期は国によって異なる。国をまたいで比較するため、次節の前処理で標準化を行う。</p>
+<h3>2.4 前処理</h3>
+<p>クラスタリングと予測に先立ち、以下の前処理を行う。</p>
+<ul>
+<li>賃金の標準化　国ごとの通貨や賃金体系の違いを考慮し、賃金を各国内でzスコアに変換する。</li>
+<li>欠損値の補完　クラスタリングに用いる変数の欠損率はおおむね5%未満と低い。分析に用いる観測数を維持するため、欠損値を中央値で補完する。</li>
+<li>尺度の調整と標準化　クラスタリングに先立ち、使用するすべての変数を国ごとにzスコアへ変換する（平均0、標準偏差1）。これにより、クラスターには各国内の労働者間における労働条件の相対的な違いが反映され、国による違いの影響を抑えられる。賃金総額についても、通貨や支払い周期の違いを考慮して国内で標準化するが、使用するのは予測段階のみである。</li>
+<li>カテゴリー変数の符号化　予測モデルに用いるカテゴリー変数は、二値化またはワンホットエンコーディングによって変換する。</li>
+</ul>
+<h2 id="design">3. 研究設計</h2>
+<h3>3.1 分析の枠組み</h3>
+<p>本研究では、労働条件と仕事満足度との関係を検討するため、2段階の分析を行う。第1段階では、仕事や職場の多面的な特徴に基づき、教師なし学習によって労働者を類型化する。</p>
+<p>第2段階では、得られた所属クラスターの情報を、関連する個人レベルの特徴量とともに、仕事満足度を予測する教師あり学習のモデルに組み込む。仕事満足度は0〜10の11段階で測定されている。本来は順序変数であるが、尺度が比較的細かいため、本研究では近似的に連続変数として扱う。この扱いには限界があることを踏まえ、別のモデル仕様でも結果の頑健性を検証する。この予測段階で、個人の特徴量のみを用いるモデルと比較し、労働者の類型を加えることで予測性能が向上するかを評価する。</p>
+<h3>3.2 クラスタリングによる労働者の類型化</h3>
+<p>主なクラスタリング手法として、観測値を距離に基づいてグループに分け、比較的解釈しやすいK平均法を採用する。初期値による影響を抑えるため、K-means++を用いて初期のクラスター中心を効率的に選ぶ。最適なクラスター数を判断する指標には、クラスター内のまとまりとクラスター間の分離の程度を評価するシルエットスコアを用いる。</p>
+<p>また、比較のために階層的クラスタリングを行う。クラスターの構造を樹形図（デンドログラム）で可視化できるため、クラスター数を一つに固定せず、分類の細かさを変えながら労働者の類型を検討できる。これを、得られた類型が解釈しやすいかどうかを補足的に評価する手段とする。</p>
+<p>クラスタリング後、労働時間、仕事の裁量、プレッシャー、雇用の安定性、職場での支援など、主要な変数の平均値をクラスターごとに算出する。こうして把握した特徴を基に、各クラスターが具体的にどのような労働者のタイプに当たるかを解釈する。</p>
+<h3>3.3 仕事満足度の予測</h3>
+<h4>3.3.1 モデルの設定</h4>
+<p>仕事満足度の予測には複数のモデルを用い、結果を比較する。第一に、所属クラスター、個人属性、仕事満足度の関係を比較的解釈しやすい重回帰モデルを基準とする。第二に、説明変数が比較的多く、予測変数間に相関がある可能性を考慮し、L2正則化を用いたリッジ回帰を行う。リッジ回帰では係数の推定値を縮小することで、推定の分散を抑え、過学習を緩和できる。これらの線形モデルでは、理論上重要な変数間の交互作用項についても必要に応じて検討する。</p>
+<p>第三に、線形モデルでは十分に捉えられない可能性のある非線形の関係や交互作用を考慮するため、決定木に基づくノンパラメトリックな手法であるランダムフォレストを採用する。これにより、解釈しやすい線形モデルと柔軟性の高い非線形モデルで予測性能がどの程度異なるかを評価できる。各モデルについて所属クラスターの情報を加えた場合と加えない場合の両方を推定し、個人レベルの特徴量に労働者の類型を加えることで予測性能が向上するかを検証する。この比較が本研究の実証分析の中心となる。</p>
+<h4>3.3.2 モデルの比較方法</h4>
+<p>クラスタリングが予測にどの程度寄与するかを評価するため、以下の3通りの仕様で予測モデルを推定する。</p>
+<p>（A）個人レベルの予測変数のみを用いるモデル</p>
+<p>（B）所属クラスターの情報のみを用いるモデル</p>
+<p>（C）個人レベルの予測変数と所属クラスターの情報の両方を用いるモデル</p>
+<p>この比較により、クラスタリングから予測に役立つ追加的な情報が得られるかを評価する。</p>
+<h3>3.4 モデルの評価</h3>
+<h4>3.4.1 評価指標</h4>
+<p>モデルの汎化性能を評価し、ハイパーパラメーターの調整時に過学習を防ぐため、k分割交差検証を用いる。これにより、データを効率的に活用しながら、より安定した性能評価が可能となる。主な評価指標には予測誤差を測る平均二乗誤差の平方根（RMSE）と平均絶対誤差（MAE）を用い、モデルが説明する分散の割合を評価するために決定係数（R²）も併用する。すべての仕様で同じ指標を用いてモデルの性能を比較する。</p>
+<h4>3.4.2 頑健性の検証</h4>
+<p>結果の頑健性を検証するため、仕事満足度を二値化した分析も行う。仕事満足度の平均が7前後であることから、8以上を「満足度が高い」、7以下を「満足度が低い」と分類する。その上で分類モデルを推定し、この仕様でも主な結果が維持されるかを検証する。</p>
+<p>これにより、被説明変数の扱いによって結果がどの程度変わるかを評価できる。</p>
+<h2 id="results">4. 分析結果</h2>
+<h3>4.1 クラスタリング</h3>
+<h4>4.1.1 推定結果</h4>
+<p>シルエットスコアからみた最適なクラスター数は2であった（<a href="#figure-3">図3</a>）。</p>
+<figure id="figure-3"><button aria-label="図3を拡大" type="button"><img alt="図3　シルエットスコア" src="figures/fig01_silhouette.png"/></button><figcaption>図3　シルエットスコア</figcaption></figure>
+<p>シルエットスコアはk = 2で最も高かったが、労働者のタイプを、その特徴の違いがわかるように分類するには、2群では粗すぎる。kが2を超えてもスコアの低下は緩やかであるため（<a href="#figure-3">図3</a>）、それより大きなkの選択では主に解釈のしやすさが判断基準となる。クラスター数の選択による影響を確認するため、同じ変数を用いてk = 4とk = 6の場合の各クラスターの特徴も調べた。k = 4でも解釈可能な類型が得られたが、身体的な健康リスクが高い労働者と、不規則な勤務時間帯でサービス業務に従事する労働者が同じクラスターに含まれた。k = 5では、満足度が低くなる背景が質的に異なると考えられるこの2群を区別できる。k = 6では、定型業務に従事し仕事への関与が低いグループがさらに分かれたが、その違いはあまり明確ではなかった。樹形図（<a href="#figure-4">図4</a>）でも、大きな2群のそれぞれに複数の枝分かれがみられ、5分類という選択を支持している。</p>
+<figure id="figure-4"><button aria-label="図4を拡大" type="button"><img alt="図4　階層的クラスタリングの樹形図" src="figures/fig02_dendrogram.png"/></button><figcaption>図4　階層的クラスタリングの樹形図</figcaption></figure>
+<p>得られた5つのクラスターの人数は、クラスター0が2,762人（13.6%）、1が5,967人（29.4%）、2が3,553人（17.5%）、3が4,542人（22.4%）、4が3,457人（17.0%）であり、極端な偏りはみられなかった。各クラスターにおける特徴量の平均値を以下に示す。</p>
+<figure id="figure-5"><button aria-label="図5を拡大" type="button"><img alt="図5　各クラスターの特徴（国ごとに標準化したzスコアのクラスター別平均）" src="figures/paper/fig05-cluster-profile.png"/></button><figcaption>図5　各クラスターの特徴（国ごとに標準化したzスコアのクラスター別平均）</figcaption></figure>
+<h4>4.1.2 結果の解釈</h4>
+<p>各クラスターの特徴を整理すると、次のようになる。</p>
+<div aria-label="表3　クラスター別の主な特徴" class="scroll" role="region" tabindex="0"><table id="table-3"><caption>表3　クラスター別の主な特徴</caption><thead><tr><th scope="col">クラスター</th><th scope="col">仮称</th><th scope="col">主な特徴</th><th scope="col">平均満足度</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>健康リスクの高い現業職</td><td>健康リスクが非常に高い（1.55）。身体を使う職種・作業が中心で、裁量は小さく、同僚からの支援は中程度。</td><td>6.97</td></tr>
+<tr><th scope="row">1</th><td>裁量が大きく規則的に働く専門職</td><td>勤務時間帯が規則的で、週末・夕方の勤務が少ない。裁量が大きく、雇用不安が最も小さい（−0.51）。専門職・技術職が中心。</td><td>7.88</td></tr>
+<tr><th scope="row">2</th><td>業務負荷が高く勤務が不規則な労働者</td><td>週末・夕方の勤務が非常に多い。裁量と組織への影響力が最も大きく、時間的なプレッシャーが強い。業務は多様。</td><td>7.74</td></tr>
+<tr><th scope="row">3</th><td>仕事への関与が低い定型業務従事者</td><td>裁量が小さく、仕事の多様性に乏しい。同僚の支援が少なく、組織への影響力も小さい。雇用不安が大きい。</td><td>6.65</td></tr>
+<tr><th scope="row">4</th><td>交替勤務・サービス職</td><td>週末勤務（1.06）と夕方・夜間勤務（0.86）が最も多い。裁量が非常に小さく、仕事の多様性も非常に低い。サービス・販売職が中心。</td><td>6.72</td></tr>
+</tbody></table></div>
+<p>各クラスターの特徴からは、労働時間の長さだけをみるよりも、仕事の裁量や業務の多様性に着目した方が、仕事満足度との密接な関連を捉えられる可能性が示唆される。満足度が最も高い二つのグループは、いずれも裁量の大きいクラスター1と2である。特にクラスター2では、労働時間が長く不規則であっても、裁量が大きく、満足度も高い。このことは、勤務時間の規則性よりも仕事の裁量の方が、満足度と密接に関連している可能性を示している。</p>
+<p>一方、クラスター0と4は、いずれも標準的とは異なる労働条件の下で満足度が比較的低いが、その内容は異なる。クラスター0は健康リスクの高さと身体を使う作業、クラスター4は不規則な勤務時間帯とサービス業務を特徴とする。職種と作業内容に関する変数を用いることで、この2群の違いがより明確になる。</p>
+<h3>4.2 予測</h3>
+<h4>4.2.1 推定結果</h4>
+<p>ハイパーパラメーターを調整した後の各予測モデルの結果を以下に示す。</p>
+<figure id="figure-6"><button aria-label="図6を拡大" type="button"><img alt="図6　予測性能の比較" src="figures/paper/fig06-prediction.png"/></button><figcaption>図6　予測性能の比較</figcaption></figure>
+<h4>4.2.2 結果の解釈</h4>
+<p>回帰分析の結果、所属クラスターのみを用いるモデル（仕様B）は、個人レベルの予測変数のみを用いるモデル（仕様A）に比べて説明力が低かった。所属クラスターの情報だけでは十分な予測性能が得られないことがわかる。</p>
+<p>一方、所属クラスターと個人レベルの予測変数を組み合わせた場合（仕様C）には、すべてのモデルで小幅ながら一貫して性能が向上した。例えば、R²は約0.11から約0.16に上昇した。改善幅は小さいものの、労働者の類型には個人レベルの予測変数を補う情報が含まれていることが示唆される。</p>
+<p>これらの結果から、所属クラスターの情報は、個人レベルの変数に代わるものというより、それを補うものと考えられる。クラスターは、個人レベルの変数だけでは十分に反映されない労働環境の構造的なパターンを捉えている。</p>
+<p>また、線形モデルとランダムフォレストの予測性能にほとんど差がみられなかったことから、仕事満足度と予測変数の関係には強い非線形性がない可能性がある。</p>
+<h3>4.3 仕事満足度の決定要因</h3>
+<p>4.2節では、所属クラスターの情報を加えると予測性能が向上することを示した。その背景を詳しく把握するため、クラスターごとに回帰モデルを推定し、主な予測変数の標準化係数を比較する。</p>
+<h4>4.3.1 最小二乗法（OLS）による回帰係数</h4>
+<p>OLSの結果では、仕事満足度の予測に最も強く関わっていたのは、主観的な負担、特に仕事後の疲労（trdawrk）と、仕事と家庭生活の葛藤（jbprtfp）であった。どのクラスターでも、これらの変数と満足度の間に一貫して強い負の関連がみられた。関連の強さはクラスターによって異なり、特に交替勤務やサービス業務を中心とするグループで大きかった。仕事上の負担と仕事満足度の関係は、ほかの労働条件との組み合わせによって異なると考えられる。</p>
+<p>賃金総額と仕事満足度の正の関連は、クラスター4で最も強かった。このグループでは、報酬が不利な労働条件を部分的に補っている可能性がある。</p>
+<figure id="figure-7"><button aria-label="図7を拡大" type="button"><img alt="図7　クラスター別にみたOLSの標準化回帰係数" src="figures/fig05_cluster_coefficients.png"/></button><figcaption>図7　クラスター別にみたOLSの標準化回帰係数</figcaption></figure>
+<h4>4.3.2 特徴量の重要度（ランダムフォレスト）</h4>
+<p>ランダムフォレストから得られた特徴量の重要度は、OLSの結果とおおむね整合している。特に仕事後の疲労（trdawrk）と、仕事と家庭生活の葛藤（jbprtfp）は、重要度の高い予測変数の上位にあり、主観的な負担が仕事満足度の重要な決定要因であることが確認された。</p>
+<p>所属クラスターを表す変数も上位に含まれており、クラスタリングから得た労働者の類型が予測に役立つ情報を付け加えていることが示唆される。一方、賃金の重要度は比較的高いものの、最も支配的な要因ではなかった。</p>
+<figure id="figure-8"><button aria-label="図8を拡大" type="button"><img alt="図8　ランダムフォレストによる特徴量の重要度" src="figures/fig06_feature_importance_rf.png"/></button><figcaption>図8　ランダムフォレストによる特徴量の重要度</figcaption></figure>
+<h4>4.3.3 追加分析</h4>
+<p>4.3.1節では、賃金総額と仕事満足度との関連がクラスターによって異なり、特にクラスター4で特徴的であることを示した。この点をさらに検討するため、労働者のタイプごとに、満足度の得点帯別に賃金総額を比較した。その結果、クラスター間に大きな違いがみられた。特に、賃金総額と仕事満足度の関連が最も大きく異なったのは、満足度が最も低い得点帯の労働者である。身体的なリスクが高いグループや標準的な勤務形態の専門職では負の関連がみられた一方、勤務が不規則でも裁量の大きいグループや、交替勤務でサービス業務に従事するグループでは正の関連がみられた。</p>
+<figure id="figure-9"><button aria-label="図9を拡大" type="button"><img alt="図9　満足度の得点帯とクラスター別にみた賃金と仕事満足度の関連" src="figures/fig08_pay_by_band_cluster.png"/></button><figcaption>図9　満足度の得点帯とクラスター別にみた賃金と仕事満足度の関連</figcaption></figure>
+<h3>4.4 別のモデル仕様による分析と頑健性の検証</h3>
+<p>主な分析結果がどの程度安定しているかを確認するため、仕様を変えて複数の追加分析と頑健性の検証を行った。全体として、主分析から得られた結論に実質的な変化はなかった。二値分類、XGBoost、順序ロジスティック回帰のいずれにおいても、所属クラスターの情報のみでは予測性能が限られ、個人レベルの予測変数と組み合わせた仕様が最も良い結果を示した。また、0〜1の範囲に正規化した場合の検証からも、労働者の類型の解釈は、当初採用した国ごとのzスコアによる標準化だけで決まるものではないことが示唆された。</p>
+<h4>4.4.1 二値分類</h4>
+<p>頑健性を確認するため、仕事満足度が8以上の場合を「満足度が高い」（標本の53.3%）、7以下の場合を「満足度が低い」として、目的変数を二値化した。<a href="#figure-10">図10</a>にROC曲線下面積（AUC-ROC）と正解率を用いた評価結果を示す。全体的な傾向は回帰分析の結果と一致している。</p>
+<figure id="figure-10"><button aria-label="図10を拡大" type="button"><img alt="図10　頑健性の検証（二値分類）" src="figures/paper/fig10-binary-classification.png"/></button><figcaption>図10　頑健性の検証（二値分類）</figcaption></figure>
+<h4>4.4.2 XGBoost</h4>
+<p>頑健性をさらに確認するため、XGBoostによる推定も行った。<a href="#figure-11">図11</a>に示すように、XGBoostの予測性能はほかのモデルをわずかに上回った。ただし、所属クラスターの情報だけでは予測性能が限られ、個人レベルの予測変数と組み合わせた仕様が最も優れているという主な結論は変わらなかった。</p>
+<figure id="figure-11"><button aria-label="図11を拡大" type="button"><img alt="図11　頑健性の検証（XGBoost）" src="figures/paper/fig11-xgboost.png"/></button><figcaption>図11　頑健性の検証（XGBoost）</figcaption></figure>
+<h4>4.4.3 順序ロジスティック回帰</h4>
+<p>別のモデル仕様として、順序ロジスティック回帰による推定を行った。OLSでは、満足度の隣り合う水準の差をどこでも等しいものとして扱う。これに対し、順序ロジスティック回帰では、尺度については各水準に順序があることだけを仮定する。例えば、3点と4点の差が7点と8点の差と同じ意味を持つとは限らない仕事満足度には、後者の方が自然な扱いである。</p>
+<p>McFaddenの擬似決定係数（擬似R²）は、個人レベルの予測変数のみを用いたモデルで0.0337、所属クラスターのみを用いたモデルで0.0198、両方を用いたモデルで0.0488であった。主分析と同様に、所属クラスターの情報だけでは仕事満足度を十分に予測できないものの、個人レベルの予測変数と組み合わせるとモデルの当てはまりが改善した。</p>
+<figure id="figure-12"><button aria-label="図12を拡大" type="button"><img alt="図12　頑健性の検証（順序ロジスティック回帰）" src="figures/paper/fig12-ordinal-logit.png"/></button><figcaption>図12　頑健性の検証（順序ロジスティック回帰）</figcaption></figure>
+<h4>4.4.4 0〜1の範囲への正規化</h4>
+<p>追加の頑健性検証として、主分析で行った国ごとのzスコアによる標準化を、最小値と最大値を用いた0〜1の範囲への正規化に変更し、k = 5のままクラスタリングをやり直した。その結果、所属クラスターのみを用いた仕様の予測性能は低下し、R²は基準の約0.08に対して約0.03となった。仕様Aから仕様Cへの改善幅も小さくなった。例えば、基準ではR²が約0.11から約0.16に上昇したのに対し、正規化後は約0.11から約0.12への上昇にとどまった。ただし、分析の実質的な結論は変わらない。この検証から、労働者の類型は、労働条件を要約する上で有用である一方、前処理の影響を受ける指標であり、固定的で確定的な分類とみなすべきではないことがわかる。</p>
+<figure id="figure-13"><button aria-label="図13を拡大" type="button"><img alt="図13　頑健性の検証（0〜1の範囲への正規化）" src="figures/paper/fig13-minmax.png"/></button><figcaption>図13　頑健性の検証（0〜1の範囲への正規化）</figcaption></figure>
+<h2 id="evaluation">5. 評価</h2>
+<h3>5.1 モデルの性能</h3>
+<p>モデルの性能については、所属クラスターと個人レベルの予測変数を組み合わせた仕様Cが、一貫して最も良い結果を示した。具体的には、仕様Aと比べて仕様CではRMSEとMAEがともに低下し、R²は上昇した。</p>
+<p>ただし、最も性能の高い仕様Cでも、説明できるのは仕事満足度の分散の約16%にとどまる。残りのばらつきには、性格や期待といった観測されていない個人の特性や、満足度の自己申告に伴う測定上のゆらぎなど、モデルの対象外の要因が反映されていると考えられる。仕様Aから仕様Cへの改善はどの種類のモデルにも共通していたが、改善幅自体は小さい。また、ランダムフォレストやXGBoostといった柔軟なモデルも線形モデルを大幅には上回らなかった。このことから、仕事満足度のうち予測可能な部分では、強い非線形の構造よりも、各要因の寄与を足し合わせるような関係が中心となっていると考えられる。</p>
+<h3>5.2 研究上の問いに対する回答</h3>
+<p>4.2節で示したように、所属クラスターの情報だけでは仕事満足度を十分に予測できないが、個人レベルの予測変数と組み合わせると、わずかながら補完的な情報が得られる。この傾向は、すべてのモデル仕様と頑健性の検証で共通している。ただし、所属クラスターを加えることによる予測性能の向上は小さい点に留意が必要である。補足分析では、仕事の裁量と雇用の安定性を予測モデルに直接加えた場合のR²は0.182となり、2段階の分析で得られた0.16を上回った。これらの変数を所属クラスターの情報に集約すると、予測性能の面では損失が生じることが確認された。</p>
+<p>2段階の分析が特に有用なのは、結果を解釈する場面である。クラスター別のOLSの結果（4.3.1節）から、予測変数と仕事満足度との関連は労働者のタイプによって異なることがわかる。例えば、賃金総額や疲労と満足度との関連の強さはクラスターによって異なる。全員をまとめて一つのモデルで分析すると、こうした違いは見えてこない。この意味で、労働者の類型は、予測精度を大幅には向上させなくても、労働条件が互いにどのように作用しているかを明らかにするための記述的な手段として有用である。</p>
+<h3>5.3 手法上の留意点</h3>
+<p>2段階の分析では、クラスタリングに用いる変数と予測に用いる変数を分けることで、分析が循環的になることを避けている。一方で、仕事の裁量や雇用不安などの重要な情報を所属クラスターに集約するため、予測性能を最大限に引き出すことはできない。また、0〜1の範囲への正規化の結果が示すように、クラスターの解釈はある程度前処理に左右される。したがって、労働者の類型は、固定的な、あるいは労働者に固有のカテゴリーとみなすより、労働条件を要約するために分析上設けた区分として解釈するのが適切である。</p>
+<h2 id="reflections">6. 考察と振り返り</h2>
+<h3>6.1 分析から得られた知見</h3>
+<p>本研究で得られた最も重要な知見は、仕事満足度は一つの要因では説明しきれず、複数の労働条件の組み合わせと関連しているという点である。特に、仕事の裁量や業務の多様性、仕事後の疲労、仕事と家庭生活の葛藤など、仕事の受け止め方や質に関わる側面は、労働時間の長さといった客観的な要因よりも満足度との関連が強いことが示唆された。</p>
+<p>さらに、クラスター別の分析から、予測変数と仕事満足度との関係は労働者のタイプによって異なることがわかった。例えば、仕事後の疲労や仕事と家庭生活の葛藤は、すべてのクラスターで満足度と負の関連を示したが、その強さはグループによって異なり、特に交替勤務やサービス業務に従事する労働者で顕著であった。一方、裁量の大きいクラスターでは、労働時間が長く勤務時間帯が不規則であっても仕事満足度は比較的高かった。裁量の大きさが、こうした労働条件の下で感じる負担を部分的に和らげている可能性がある。</p>
+<p>4.3.3節で述べたとおり、賃金の役割も、クラスターや満足度の水準によって異なる。賃金の影響は、不満の程度だけでなく、どのような労働条件の下でその不満が生じているかにも左右されると考えられる。</p>
+<h3>6.2 分析を通じて学んだこと</h3>
+<p>本プロジェクトを通じて、データの前処理からモデルの選択、評価、結果の解釈に至るまで、データサイエンスにおける一連の分析過程を経験した。最も印象に残ったのは、データの性質に合ったモデルを選ぶことの重要性である。例えば、当初は仕事満足度を連続変数として扱い、OLSを基準とした。フィードバックを受けてこの選択を再考し、変数の構造をより適切に反映する順序ロジスティック回帰を追加した。この経験から、モデルの選択に当たっては、技術的な側面に加え、データが実際に何を表しているかを丁寧に考える必要があると学んだ。</p>
+<p>また、予測精度が低くても、必ずしも分析の失敗を意味するわけではないことも学んだ。目的変数が本質的に主観的で、測定にゆらぎが伴う場合には、観測できない性格上の特性や自己申告データの限界など、そのゆらぎがどこから生じるのかを適切に見極めること自体が分析の重要な一部となる。</p>
+<h3>6.3 今後の課題</h3>
+<p>今後の研究では、まず仕事満足度に影響する要因をさらに明らかにする必要がある。本分析では主観的な要因の重要性が示唆されたが、心理的な特性や価値観といった変数は含まれていない。こうした要因を取り入れることで、モデルの説明力が高まると期待される。</p>
+<p>また、職業分類や職務内容といった変数の扱いにも改善の余地があり、より精緻な労働者の類型を構築することが今後の課題となる。さらに、クラスタリングの結果が前処理や変数の選択に依存することを踏まえ、異なる仕様で結果を比較することも重要である。</p>
+<h2 id="references">参考文献</h2>
+<p>Viñas-Bardolet, Torrent-Sellens and Guillen-Royo. (2020). Knowledge Workers and Job Satisfaction: Evidence from Europe. Journal of the Knowledge Economy, 2020-03,Vol.11(1), p.256-280</p>
+<p>European Social Survey (ESS). (2010). European Social Survey Round 5 Data. European Social Survey ERIC. 2026年2月1日閲覧　 <a href="https://www.europeansocialsurvey.org/">https://www.europeansocialsurvey.org/</a></p>
+<h3>注記</h3>
+<p>・デバッグとコーディング上の個別の疑問点の解消に、ChatGPT（OpenAI、GPT-5.4）を使用した。</p>
+<p>・英語版から和訳を行う際に、ChatGPT（OpenAI、GPT-6.3Astra）で一部の下訳作成を行った。</p>
+</article></main>
+<footer><a href="#top">ページの先頭へ</a></footer>
+<dialog aria-label="図の拡大表示"><button type="button">閉じる</button><div><img alt=""/></div></dialog>
+<script>
+const viewer = document.querySelector('dialog');
+document.querySelectorAll('figure button').forEach(button => {
+  button.onclick = () => {
+    const pic = viewer.querySelector('img');
+    pic.src = button.firstElementChild.src;
+    pic.alt = button.firstElementChild.alt;
+    viewer.showModal();
+    viewer.querySelector('div').scrollTo(0,0);
+  };
+});
+viewer.querySelector('button').onclick = () => viewer.close();
+</script>
+</body></html>

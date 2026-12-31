@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Moe Hasegawa">
+<title>Beyond Wages and Hours: Worker Typologies and Job Satisfaction in Europe</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:2rem;color:#142035;background:white}
+body{margin:auto;max-width:1160px;padding:0 5vw 5rem;font:18px/1.75 Georgia,serif}
+a{color:#143ee2;text-underline-offset:.2em}
+header{border-top:6px solid #123eff;padding:3rem 0 2rem;border-bottom:1px solid #cdd7e5}
+h1,h2,h3,h4,nav,figcaption,table,small,summary,footer,button{font-family:Arial,sans-serif}
+h1,h2,h3,h4{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.04em;margin:0}
+header p{font-size:1.25em;font-style:italic;margin:1rem 0}
+small,h2{color:#123ed5}
+main{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem}
+aside{position:sticky;top:2rem;align-self:start;padding-top:2rem}
+nav a{display:block;padding:.35em 0;text-decoration:none;font-size:15px;line-height:1.4}
+nav a:hover{text-decoration:underline}
+summary{cursor:pointer;font-weight:bold}
+h2{margin:2.5rem 0 1rem;font-size:1.65em}
+h3{margin-top:2.1rem;font-size:1.25em}
+h4{font-size:1.04em}
+article{min-width:0;overflow-wrap:anywhere}
+figure{margin:2rem 0}
+img{display:block;width:100%;height:auto}
+figure button{background:white;border:0;padding:0;width:100%;cursor:zoom-in}
+figcaption,caption{text-align:left;color:#304b70;font-weight:bold;font-size:15px;line-height:1.45;padding:.8rem 0}
+.scroll{overflow:auto;margin:2rem 0}
+table{border-collapse:collapse;min-width:100%;font-size:14px;line-height:1.45;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+th,td{padding:.55em;border-bottom:1px solid #dae2ee;text-align:left;vertical-align:top}
+thead,.group{background:#eaf0ff;color:#173eaa}
+#table-2 td{text-align:right}
+#table-2 th:first-child{min-width:12rem}
+#table-1 td:nth-child(4),#table-3 td:nth-child(3){min-width:13rem}
+footer{margin-top:3rem;border-top:1px solid #ccd6e5;padding:1em 0}
+dialog{width:96vw;max-width:96vw;border:0;padding:0}
+dialog::backdrop{background:#101b32cc}
+dialog div{overflow:auto;max-height:80vh}
+dialog img{width:auto;max-width:none;margin:auto}
+dialog button{padding:.7rem 1rem;background:#123eff;color:white;cursor:pointer;border:0}
+@media(max-width:850px){main{display:block}aside{position:static}nav{columns:2}nav a{break-inside:avoid}body{font-size:17px}header{padding:2rem 0 1rem}}
+@media print{aside,footer,dialog{display:none}main{display:block}body{font-size:11pt;padding:0}table{font-size:8pt}figure,tr{break-inside:avoid}.scroll{overflow:visible}}
+
+header { padding-top: 1.25rem; }
+.language-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 1.6rem auto;
+  border: 1px solid #123eff;
+  border-radius: 999px;
+  overflow: hidden;
+  font: 600 14px/1.4 "Noto Sans JP", "Yu Gothic", Arial, sans-serif;
+}
+.language-switch > * {
+  display: grid;
+  place-items: center;
+  min-width: 5.5rem;
+  min-height: 2.6rem;
+  padding: .5rem .9rem;
+  color: #123ed5;
+  text-decoration: none;
+}
+.language-switch [aria-current] { background: #123eff; color: white; }
+.language-switch a:hover { background: #edf1ff; }
+.language-switch a:focus-visible { outline: 3px solid #142035; outline-offset: -4px; }
+@media (max-width: 560px) {
+  html[lang="ja"] .language-switch { margin-right: calc(560px - 100vw); }
+}
+@media print { .language-switch { display: none; } }
+</style>
+</head><body id="top">
+<header>
+<div class="language-switch" role="group" aria-label="Language switcher">
+  <a lang="ja" hreflang="ja" href="ja.html">日本語</a>
+  <span lang="en" aria-current="page">English</span>
+</div>
+<h1>Beyond Wages and Hours: Worker Typologies and Job Satisfaction in Europe</h1><p>A Two-Stage Machine Learning Approach Using the European Social Survey</p><small>Name: Moe HASEGAWA</small></header>
+<main><aside><details open><summary>Contents</summary><nav><a href="#summary">Executive Summary</a><a href="#background">1. Background</a><a href="#data">2. Data</a><a href="#design">3 Research Design</a><a href="#results">4 Results</a><a href="#evaluation">5. Evaluation</a><a href="#reflections">6. Reflections</a><a href="#references">References</a></nav></details></aside><article>
+<h2 id="summary">Executive Summary</h2>
+<p>This project aims to construct a model predicting job satisfaction using individual labor condition characteristics based on data from the European Social Survey (ESS). While primarily employing supervised learning for job satisfaction prediction, I first explore the possibility of organizing the multidimensional structure of labor conditions through unsupervised learning. This approach enables me to grasp complex combinations of labor conditions and conduct exploratory analysis to assess the extent to which this information can contribute to predicting job satisfaction.</p>
+<p>Using K-means clustering on ESS Round 5 data (approximately 20,000 employed respondents from 27 European countries), five worker typologies were identified based on combinations of working conditions such as autonomy, working hours, job security, and workplace risk. These typologies were then incorporated into supervised learning models—including OLS, Ridge regression, Random Forest, and XGBoost—predicting job satisfaction on an 11-point scale.</p>
+<p>The results show that cluster membership alone does not sufficiently predict job satisfaction but provides modest complementary information when combined with individual-level predictors (R² increasing from approximately 0.11 to 0.16). This pattern holds across all model specifications and robustness checks, including binary classification and ordinal logistic regression. The primary value of the two-stage approach lies in interpretation rather than prediction: cluster-specific analyses reveal that the associations between predictors and job satisfaction, particularly exhaustion, work–family conflict, and wages, vary meaningfully across worker types, patterns that would be less visible in a single pooled model without cluster-specific analysis.</p>
+<h2 id="background">1. Background</h2>
+<h3>1.1 Importance</h3>
+<p>Workers&#x27; job satisfaction is thought to be shaped by multiple factors, including wages, workplace relationships, length of working hours, and autonomy in work practices. However, these factors are interrelated, making it difficult to capture them using a single variable alone. Clarifying the relationship between multidimensional combinations of working conditions and job satisfaction is significant in that it provides insights for examining desirable working environments in the labor market and contributes to improving workers&#x27; well-being. This is also relevant from a policy perspective, as understanding how different combinations of working conditions relate to job satisfaction can inform more targeted labor policy design.</p>
+<h3>1.2 Prior Research</h3>
+<p>As prior research, Viñas-Bardolet, Torrent-Sellens, and Guillen-Royo (2020) used ESS data to classify workers into knowledge workers and other workers, then analyzed determinants of job satisfaction using a binary logistic regression model.</p>
+<p>This study demonstrated that for knowledge workers, non-monetary factors such as autonomy and work-life balance are more important than wages. However, due to the study design classifying working conditions based on predefined categories, the analysis focused on comparing knowledge workers with other workers rather than on exploring the multidimensional structure arising from combinations of working conditions.</p>
+<h3>1.3 Approach of This Project</h3>
+<p>This project aims to predict individual job satisfaction using data from the European Social Survey (ESS), based on multiple characteristics such as working conditions and job nature.</p>
+<p>Existing research has employed classifications based on predefined categories, such as knowledge workers versus others, using statistical approaches. While such classifications are effective for organizing worker characteristics based on specific theoretical interests, this study attempts to capture the work environment from a different perspective by focusing on combinations of working conditions.</p>
+<p>Therefore, this project explores a data-driven approach to identifying worker typologies based on combinations of working conditions. These typologies are then examined in relation to job satisfaction to assess whether accounting for the multidimensional structure of working environments improves predictive performance.</p>
+<h2 id="data">2. Data</h2>
+<h3>2.1 Dataset</h3>
+<p>The European Social Survey (ESS) is an international cross-sectional survey conducted among individuals in European countries, covering themes including work and employment.</p>
+<p>This project uses data from ESS Round 5, which includes an extensive module on work. The analysis focuses on employed respondents, resulting in an individual-level dataset of approximately 20,000 observations from multiple countries.</p>
+<h3>2.2 Key Variable</h3>
+<p>The target variable is job satisfaction, measured on an 11-point scale (0–10) and treated as a continuous variable.</p>
+<p>Clustering is performed using variables that capture key dimensions of working conditions and job characteristics, including working hours, atypical schedules, autonomy, work pressure, job security, workplace risks, and co-worker support.</p>
+<p>Variables such as wage level and work-life balance are not used for clustering. Instead, they are included in the prediction stage, because the project aims to directly assess whether these factors are associated with job satisfaction, above and beyond broader work-environment typologies.</p>
+<p>The features used in each stage of the analysis are presented in <a href="#table-1">Table 1</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1: Features"><table id="table-1"><caption>Table 1: Features</caption><thead><tr><th scope="col">Category</th><th scope="col">Variable</th><th scope="col">Question</th><th scope="col">Description</th><th scope="col">Scale</th></tr></thead><tbody>
+<tr><th scope="row">Target</th><td>stfmjob</td><td>—</td><td>Job satisfaction</td><td>0–10</td></tr>
+<tr><th class="group" colspan="5">For Clustering</th></tr>
+<tr><th scope="row">A. Work Structure</th><td>wkhtot</td><td>F30</td><td>Actual working hours (incl. OT)</td><td>Continuous</td></tr>
+<tr><th scope="row"></th><td>wrkwe</td><td>G17</td><td>Weekend work frequency</td><td>1–7</td></tr>
+<tr><th scope="row"></th><td>wrkengt</td><td>G15</td><td>Evening/night work</td><td>1–7</td></tr>
+<tr><th scope="row">B. Job Characteristics</th><td>wkdcorga</td><td>F27</td><td>Control over daily work</td><td>0–10</td></tr>
+<tr><th scope="row"></th><td>iorgact</td><td>F28</td><td>Influence on org. policy</td><td>0–10</td></tr>
+<tr><th scope="row"></th><td>vrtywrk</td><td>G26</td><td>Variety in work</td><td>1–4</td></tr>
+<tr><th scope="row">C. Work Demands</th><td>jbscr</td><td>G32</td><td>Job insecurity</td><td>1–4</td></tr>
+<tr><th scope="row"></th><td>hlthrwk</td><td>G30</td><td>Health/safety risk at work</td><td>1–4</td></tr>
+<tr><th scope="row"></th><td>nevdnjb</td><td>G35</td><td>Time pressure (lack of time)</td><td>1–5</td></tr>
+<tr><th scope="row">D. Workplace Support</th><td>hlpcowk</td><td>G29</td><td>Co-worker support</td><td>1–4</td></tr>
+<tr><th scope="row">E. Occupational and Task Structure</th><td>task_grp</td><td>G13</td><td>Main task type (5 categories, one-hot): Managerial, Interpersonal, Cognitive, Manual, Other</td><td>Categorical</td></tr>
+<tr><th scope="row"></th><td>isco_grp</td><td>F33/F34</td><td>Occupation group (6 categories, one-hot): Managers (1), Prof/Tech (2–3), Clerical (4), Service/Sales (5), Manual (6–8), Elementary (9)</td><td>Categorical</td></tr>
+<tr><th class="group" colspan="5">For Prediction</th></tr>
+<tr><th scope="row">A. Job Characteristics</th><td>Grspaya</td><td>G56</td><td>Gross pay</td><td>Continuous</td></tr>
+<tr><th scope="row"></th><td>Wrkctra</td><td>F23</td><td>Work contract type</td><td>Categorical</td></tr>
+<tr><th scope="row"></th><td>Jbspv</td><td>F25</td><td>Supervisory responsibility</td><td>Binary</td></tr>
+<tr><th scope="row">B. Socio-demographics</th><td>Gndr</td><td>F2</td><td>Sex</td><td>Binary</td></tr>
+<tr><th scope="row"></th><td>Agea</td><td>F3</td><td>Age</td><td>Continuous</td></tr>
+<tr><th scope="row"></th><td>Chldhm</td><td>F12</td><td>Children living at home</td><td>Binary</td></tr>
+<tr><th scope="row"></th><td>Eduyrs</td><td>F15/16</td><td>Years of education</td><td>Continuous</td></tr>
+<tr><th scope="row">C. Work-Life Balance</th><td>Wrywprb</td><td>G46</td><td>Work worry during free time</td><td>1–5</td></tr>
+<tr><th scope="row"></th><td>Trdawrk</td><td>G47</td><td>Exhaustion after work</td><td>1–5</td></tr>
+<tr><th scope="row"></th><td>Jbprtfp</td><td>G48</td><td>Work interference with family</td><td>1–5</td></tr>
+<tr><th scope="row">D. Country fixed effects</th><td>cntry</td><td>—</td><td>Country of residence</td><td>Categorical</td></tr>
+</tbody></table></div>
+<h3>2.3 Descriptive Statistics</h3>
+<p><a href="#table-2">Table 2</a> presents data overview for the key variables used in this study. The dataset is based on individual-level data from ESS Round 5. After filtering to employed respondents with valid job satisfaction responses, the analysis sample comprises approximately 20,000 individual observations from 27 European countries.</p>
+<p>The dependent variable, job satisfaction, ranges from 0 to 10, with a mean of 7.26, indicating that respondents report relatively high levels of job satisfaction overall.<br>The work environment variables used for clustering show substantial variation across respondents, including measures of job autonomy, influence over work pace, time pressure, job security, co-worker support, and job variety.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2: Data Overview"><table id="table-2"><caption>Table 2: Data Overview</caption><thead><tr><th scope="col">Variable</th><th scope="col">N</th><th scope="col">Mean</th><th scope="col">Std</th><th scope="col">Min</th><th scope="col">Max</th></tr></thead><tbody>
+<tr><th class="group" colspan="6">Target Variable</th></tr>
+<tr><th scope="row">Job satisfaction</th><td>20281</td><td>7.26</td><td>1.97</td><td>0.0</td><td>10.0</td></tr>
+<tr><th class="group" colspan="6">Clustering Variables (Working Conditions)</th></tr>
+<tr><th scope="row">Actual working hours (incl. OT)</th><td>19470</td><td>40.13</td><td>11.35</td><td>0.0</td><td>168.0</td></tr>
+<tr><th scope="row">Weekend work frequency</th><td>20135</td><td>2.48</td><td>1.44</td><td>1.0</td><td>7.0</td></tr>
+<tr><th scope="row">Evening/night work</th><td>20171</td><td>2.73</td><td>1.99</td><td>1.0</td><td>7.0</td></tr>
+<tr><th scope="row">Control over daily work</th><td>20186</td><td>5.92</td><td>3.40</td><td>0.0</td><td>10.0</td></tr>
+<tr><th scope="row">Influence over pace of work</th><td>20163</td><td>5.50</td><td>3.43</td><td>0.0</td><td>10.0</td></tr>
+<tr><th scope="row">Influence on org. policy</th><td>20108</td><td>3.64</td><td>3.25</td><td>0.0</td><td>10.0</td></tr>
+<tr><th scope="row">Time pressure (lack of time)</th><td>20127</td><td>2.98</td><td>1.13</td><td>1.0</td><td>5.0</td></tr>
+<tr><th scope="row">Job insecurity</th><td>19570</td><td>2.75</td><td>1.04</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">Health/safety risk at work</th><td>20068</td><td>1.81</td><td>0.96</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">Co-worker support</th><td>20035</td><td>3.08</td><td>0.86</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">Variety in work</th><td>20159</td><td>2.86</td><td>0.98</td><td>1.0</td><td>4.0</td></tr>
+<tr><th class="group" colspan="6">Prediction Variables</th></tr>
+<tr><th scope="row">Gross pay</th><td>14768</td><td>8265.79</td><td>23772.16</td><td>0.0</td><td>700000.0</td></tr>
+<tr><th scope="row">Work contract type</th><td>19965</td><td>1.24</td><td>0.55</td><td>1.0</td><td>3.0</td></tr>
+<tr><th scope="row">Supervisory responsibility</th><td>20228</td><td>1.72</td><td>0.45</td><td>1.0</td><td>2.0</td></tr>
+<tr><th scope="row">Sex</th><td>20275</td><td>1.51</td><td>0.50</td><td>1.0</td><td>2.0</td></tr>
+<tr><th scope="row">Age</th><td>20220</td><td>41.98</td><td>11.75</td><td>15.0</td><td>86.0</td></tr>
+<tr><th scope="row">Children living at home</th><td>20275</td><td>1.49</td><td>0.50</td><td>1.0</td><td>2.0</td></tr>
+<tr><th scope="row">Years of education</th><td>20151</td><td>13.67</td><td>3.61</td><td>0.0</td><td>77.0</td></tr>
+<tr><th scope="row">Health/safety risk at work</th><td>20068</td><td>1.81</td><td>0.96</td><td>1.0</td><td>4.0</td></tr>
+<tr><th scope="row">Work worry during free time</th><td>20191</td><td>2.70</td><td>1.10</td><td>1.0</td><td>5.0</td></tr>
+<tr><th scope="row">Exhaustion after work</th><td>20189</td><td>2.95</td><td>0.97</td><td>1.0</td><td>5.0</td></tr>
+<tr><th scope="row">Work interference with family</th><td>18589</td><td>2.65</td><td>1.06</td><td>1.0</td><td>5.0</td></tr>
+</tbody></table></div>
+<p>The following figures illustrate the distributions of the target variable and one of the key variables, gross pay.</p>
+<figure id="figure-1"><button type="button" aria-label="Enlarge Figure 1"><img src="figures/paper/fig01-job-satisfaction.png" alt="Figure 1: Distribution of Job Satisfaction"></button><figcaption>Figure 1: Distribution of Job Satisfaction</figcaption></figure>
+<figure id="figure-2"><button type="button" aria-label="Enlarge Figure 2"><img src="figures/paper/fig02-gross-pay.png" alt="Figure 2: Distribution of Gross Pay (log-spaced bins)"></button><figcaption>Figure 2: Distribution of Gross Pay (log-spaced bins)</figcaption></figure>
+<p>The distribution of job satisfaction is left-skewed, with most respondents reporting satisfaction levels of 7–9.</p>
+<p>The gross pay distribution has a broad base and two distinct peaks, but values are in country-specific currencies and pay periods. Cross-country comparison requires standardization, which will be applied in the Preprocessing section.</p>
+<h3>2.4 Preprocessing</h3>
+<p>The following preprocessing steps are applied before clustering and prediction.</p>
+<ul>
+<li>Wage normalization: Wage values are standardized within countries using a z-score transformation to account for differences in currencies and pay structures across countries.</li>
+<li>Imputation: Missing values in the clustering variables are limited (generally below 5%). Median imputation is applied to preserve the number of observations used in the clustering analysis.</li>
+<li>Scaling and normalization: Before clustering, all clustering variables are standardized within each country using z-score normalization (mean = 0, SD = 1). This ensures that the clusters reflect relative differences in working conditions among workers within countries rather than between-country variation. Gross pay is also standardized within countries, but it is used only in the prediction stage to account for differences in currencies and pay periods across countries.</li>
+<li>Encoding: Categorical variables used in the prediction models are transformed using binary or one-hot encoding.</li>
+</ul>
+<h2 id="design">3 Research Design</h2>
+<h3>3.1 Analytical Framework</h3>
+<p>This study adopts a two-stage analytical strategy to examine the relationship between working conditions and job satisfaction. In the first stage, unsupervised learning is used to identify worker typologies based on multidimensional job and workplace characteristics.</p>
+<p>In the second stage, the resulting cluster membership is incorporated into supervised learning models predicting job satisfaction, together with relevant individual-level characteristics. Job satisfaction is measured on an 11-point scale (0–10). Although this variable is ordinal in principle, this study treats it as approximately continuous due to the relatively fine-grained scale, while acknowledging this as a limitation and assessing robustness in alternative specifications. This prediction step evaluates whether incorporating worker typologies improves predictive performance compared to models that rely only on individual characteristics.</p>
+<h3>3.2 Clustering: Worker Typology</h3>
+<p>As the primary clustering method, this study adopts K-means clustering, which partitions observations based on distance and is relatively easy to interpret. To reduce sensitivity to initial values, K-means++ is used to select initial cluster centers more efficiently. The optimal number of clusters is determined using the silhouette score, which evaluates cohesion within clusters and separation between clusters.</p>
+<p>In addition, hierarchical clustering is conducted for comparison. Because hierarchical clustering allows cluster structures to be visualized through dendrograms, worker typologies can be examined at different levels of granularity rather than only at a fixed number of clusters. This provides a supplementary way to assess the interpretability of the identified typologies.</p>
+<p>After clustering, each cluster is profiled by calculating the mean values of key variables, such as working hours, autonomy, pressure, job security, and workplace support. These profiles are then used to interpret each cluster as a substantively meaningful worker type.</p>
+<h3>3.3 Prediction of Job Satisfaction</h3>
+<h4>3.3.1 Model Specification</h4>
+<p>To predict job satisfaction, multiple models are compared. First, multiple linear regression is used as a baseline model because it provides a relatively interpretable way to examine the relationship between cluster membership, individual attributes, and job satisfaction. Second, given the relatively large number of explanatory variables and the possibility of correlation among predictors, ridge regression with L2 regularization is used. By shrinking coefficient estimates, ridge regression can reduce variance and help mitigate overfitting. In these linear models, interaction terms between theoretically important variables are also considered where appropriate.</p>
+<p>Third, to account for nonlinear relationships and interactions that linear models may not adequately capture, a tree-based nonparametric model, specifically random forest, is adopted. This makes it possible to compare more interpretable linear models with a more flexible nonlinear model in order to evaluate differences in predictive performance. The models are estimated both with and without cluster membership to assess whether worker typologies add predictive value beyond individual-level characteristics alone. This comparison constitutes the central empirical test of this study.</p>
+<h4>3.3.2 Model Comparison Strategy</h4>
+<p>To evaluate the contribution of clustering, the prediction models are estimated under three specifications:</p>
+<p>(A) models including only individual-level predictors,</p>
+<p>(B) models including only cluster membership,</p>
+<p>(C) models including both individual-level predictors and cluster membership.</p>
+<p>This comparison allows us to assess whether clustering provides additional predictive value.</p>
+<h3>3.4 Model Evaluation</h3>
+<h4>3.4.1 Evaluation Metrics</h4>
+<p>To evaluate model generalization performance and avoid overfitting during hyperparameter tuning, this study employs k-fold cross-validation. This allows for a more stable evaluation of model performance while using the data efficiently. The primary evaluation metrics are RMSE (Root Mean Squared Error) and MAE (Mean Absolute Error), which measure prediction error, supplemented by R² to assess the proportion of explained variance. Model performance is compared consistently across all specifications using these metrics.</p>
+<h4>3.4.2 Robustness Check</h4>
+<p>As a robustness check, job satisfaction is also discretized into a binary variable. Given that the average level of job satisfaction is around 7, respondents with scores of 8 or higher are classified as “satisfied,” while those with scores of 7 or lower are classified as “less satisfied.” A classification model is then estimated to examine whether the main findings are robust to this alternative specification.</p>
+<p>This allows us to assess whether the results are sensitive to the treatment of the dependent variable.</p>
+<h2 id="results">4 Results</h2>
+<h3>4.1 Clustering</h3>
+<h4>4.1.1 Output</h4>
+<p>The silhouette score suggested that the optimal number of clusters was 2 (<a href="#figure-3">Figure 3</a>).</p>
+<figure id="figure-3"><button type="button" aria-label="Enlarge Figure 3"><img src="figures/fig01_silhouette.png" alt="Figure 3: Silhouette Score"></button><figcaption>Figure 3: Silhouette Score</figcaption></figure>
+<p>Although the silhouette score favored k = 2, a two-cluster solution is too coarse to capture meaningful worker typologies. Since the silhouette score drops gradually rather than sharply beyond k = 2 (<a href="#figure-3">Figure 3</a>), the choice among higher values of k depends mainly on interpretability. To assess the sensitivity of this choice, cluster profiles were also examined at k = 4 and k = 6 using the same variable set. k = 4 produced interpretable typologies, but grouped workers with high physical health risk and those in irregular service-oriented schedules into a single cluster. k = 5 separates these two groups, whose sources of low satisfaction appear qualitatively different. k = 6 further subdivided the routine low-engagement group, but the additional distinction was less clear-cut. The dendrogram (<a href="#figure-4">Figure 4</a>) supports this choice, showing several sub-branches within the two major groups.</p>
+<figure id="figure-4"><button type="button" aria-label="Enlarge Figure 4"><img src="figures/fig02_dendrogram.png" alt="Figure 4: Hierarchical Clustering Dendrogram"></button><figcaption>Figure 4: Hierarchical Clustering Dendrogram</figcaption></figure>
+<p>The resulting five clusters are Cluster 0: 2,762 (13.6%), Cluster 1: 5,967 (29.4%), Cluster 2: 3,553 (17.5%), Cluster 3: 4,542 (22.4%) and Cluster 4: 3,457 (17.0%), respectively, indicating a reasonably distributed cluster structure. The mean values of each feature within each cluster are presented below.</p>
+<figure id="figure-5"><button type="button" aria-label="Enlarge Figure 5"><img src="figures/paper/fig05-cluster-profile.png" alt="Figure 5: Cluster profiling — mean country-within z-scores per cluster"></button><figcaption>Figure 5: Cluster profiling — mean country-within z-scores per cluster</figcaption></figure>
+<h4>4.1.2 Interpretation</h4>
+<p>Based on the characteristics of each cluster, they can be summarized as follows.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3: Summary of Characteristics of Each Cluster"><table id="table-3"><caption>Table 3: Summary of Characteristics of Each Cluster</caption><thead><tr><th scope="col">Cluster</th><th scope="col">Tentative Label</th><th scope="col">Key Characteristics</th><th scope="col">Mean Satisfaction</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>High-Risk Manual Workers</td><td>Very high health risk (1.55), manual occupations and tasks, low autonomy, moderate peer support</td><td>6.97</td></tr>
+<tr><th scope="row">1</th><td>Autonomous Standard Professionals</td><td>Regular schedule (low weekend/evening work), high autonomy, lowest job insecurity (-0.51), professionals/technicians</td><td>7.88</td></tr>
+<tr><th scope="row">2</th><td>High-Intensity Irregular Workers</td><td>Very high weekend/evening work, highest autonomy and organizational influence, high time pressure, high variety</td><td>7.74</td></tr>
+<tr><th scope="row">3</th><td>Routine Low-Engagement Workers</td><td>Low autonomy, low variety, low peer support, low organizational influence, high job insecurity</td><td>6.65</td></tr>
+<tr><th scope="row">4</th><td>Shift / Service Workers</td><td>Highest weekend (1.06) and evening/night (0.86) work, very low autonomy and variety, service/sales occupations</td><td>6.72</td></tr>
+</tbody></table></div>
+<p>The cluster profiles suggest that autonomy and task variety may be more closely related to job satisfaction than working hours alone. Clusters 1 and 2, both characterized by high autonomy, report the highest satisfaction levels. Notably, Cluster 2 combines long and irregular working hours with high autonomy yet still shows high satisfaction, suggesting that autonomy is more closely associated with job satisfaction than schedule regularity.</p>
+<p>In contrast, Clusters 0 and 4 both show relatively low satisfaction under non-standard working conditions, but in different forms: Cluster 0 is associated with high health risk and manual work, while Cluster 4 reflects irregular schedules and service-oriented work. Occupational and task variables help distinguish these groups more clearly.</p>
+<h3>4.2 Prediction</h3>
+<h4>4.2.1 Output</h4>
+<p>The results of the prediction models, after hyperparameter tuning, are presented below.</p>
+<figure id="figure-6"><button type="button" aria-label="Enlarge Figure 6"><img src="figures/paper/fig06-prediction.png" alt="Figure 6: Prediction Performance"></button><figcaption>Figure 6: Prediction Performance</figcaption></figure>
+<h4>4.2.2 Interpretation</h4>
+<p>The regression results show that the model using only cluster membership (Spec B) has lower explanatory power than the model using only individual-level predictors (Spec A), indicating that cluster membership alone does not provide sufficient predictive power.</p>
+<p>In contrast, the model combining cluster membership with individual-level predictors (Spec C) shows modest but consistent improvement across all models (e.g., R² increases from approximately 0.11 to 0.16). Although the improvement is modest, it suggests that worker typologies contain complementary information beyond individual-level predictors.</p>
+<p>These results suggest that cluster membership does not substitute for individual-level variables but provides complementary information — clusters capture structural patterns in the work environment not fully reflected in individual-level variables.</p>
+<p>Additionally, little difference in performance is observed between linear models and random forest, suggesting that the relationship between job satisfaction and the predictors may not be highly nonlinear.</p>
+<h3>4.3 Determinants of Job Satisfaction</h3>
+<p>The results in Section 4.2 show that cluster membership adds predictive value. To better understand what accounts for this, cluster-specific regression models are estimated and standardized coefficients of key predictors are compared.</p>
+<h4>4.3.1 OLS coefficients</h4>
+<p>The OLS results indicate that the strongest predictors of job satisfaction are subjective burdens, particularly exhaustion after work (trdawrk) and work–family conflict (jbprtfp), which show consistently strong negative associations across all clusters. The magnitude of these associations varies across clusters and is especially large in the shift- and service-oriented clusters, suggesting that the relationship between work-related burdens and job satisfaction depends on the broader combination of working conditions.</p>
+<p>The positive association between gross pay and job satisfaction is strongest in Cluster 4, suggesting that compensation may partially offset unfavorable working conditions in this group.</p>
+<figure id="figure-7"><button type="button" aria-label="Enlarge Figure 7"><img src="figures/fig05_cluster_coefficients.png" alt="Figure 7: Standardized OLS Coefficients by Cluster"></button><figcaption>Figure 7: Standardized OLS Coefficients by Cluster</figcaption></figure>
+<h4>4.3.2 Feature Importance (Random Forest)</h4>
+<p>The feature importance results from the random forest model are broadly consistent with the OLS findings. In particular, exhaustion after work (trdawrk) and work–family conflict (jbprtfp) rank among the most important predictors, confirming that subjective burdens are key determinants of job satisfaction.</p>
+<p>Cluster membership variables are also included among the top predictors, suggesting that the worker types identified through clustering provide additional predictive information. By contrast, while wages are relatively important, they are not the dominant factor.</p>
+<figure id="figure-8"><button type="button" aria-label="Enlarge Figure 8"><img src="figures/fig06_feature_importance_rf.png" alt="Figure 8: Feature Importance of Random Forest"></button><figcaption>Figure 8: Feature Importance of Random Forest</figcaption></figure>
+<h4>4.3.3 Additional Analysis</h4>
+<p>Section 4.3.1 showed that the association between gross pay and job satisfaction varies across clusters, particularly in Cluster 4. To examine this further, gross pay is compared across satisfaction bands within each worker type. The results suggest substantial heterogeneity across clusters. In particular, the association between gross pay and job satisfaction differs most strongly among workers in the lowest satisfaction band: it is negative in clusters characterized by high physical risk or standard professional work, but positive in clusters characterized by irregular but autonomous work or service-oriented shift work.</p>
+<figure id="figure-9"><button type="button" aria-label="Enlarge Figure 9"><img src="figures/fig08_pay_by_band_cluster.png" alt="Figure 9: Pay effect by Satisfaction Band and Cluster"></button><figcaption>Figure 9: Pay effect by Satisfaction Band and Cluster</figcaption></figure>
+<h3>4.4 Alternative Specification and Robustness Checks</h3>
+<p>To assess the stability of the main findings, several additional specifications and robustness checks were conducted. Overall, these checks do not change the substantive conclusion of the main analysis. Binary classification, XGBoost, and ordinal logistic regression all show that cluster membership alone has limited predictive value, while the combined specification performs best. The 0–1 normalization check also suggests that the interpretation of the worker typologies is not driven solely by the initial country-within z-score scaling choice.</p>
+<h4>4.4.1 Binary Classification</h4>
+<p>As a robustness check, job satisfaction was also recoded as a binary outcome, with scores of 8 or higher classified as “satisfied” (53.3% of the sample) and scores of 7 or lower classified as “less satisfied.” <a href="#figure-10">Figure 10</a> presents the results using AUC-ROC and accuracy. The overall pattern is consistent with the regression results.</p>
+<figure id="figure-10"><button type="button" aria-label="Enlarge Figure 10"><img src="figures/paper/fig10-binary-classification.png" alt="Figure 10: Robustness Check: Binary Classification"></button><figcaption>Figure 10: Robustness Check: Binary Classification</figcaption></figure>
+<h4>4.4.2 XG Boost</h4>
+<p>As an additional robustness check, an XGBoost model was estimated. As shown in <a href="#figure-11">Figure 11</a>, XGBoost yields slightly higher predictive performance than the other models, but it does not alter the main conclusion: cluster membership alone has limited predictive value, while the combined specification performs best.</p>
+<figure id="figure-11"><button type="button" aria-label="Enlarge Figure 11"><img src="figures/paper/fig11-xgboost.png" alt="Figure 11: Robustness Check: XGBoost"></button><figcaption>Figure 11: Robustness Check: XGBoost</figcaption></figure>
+<h4>4.4.3 Ordinal Logistic Regression</h4>
+<p>As an additional specification, an ordinal logistic regression model was estimated. Unlike OLS, which treats the difference between any two adjacent satisfaction levels as equal, ordinal logistic regression only assumes that the levels are ordered. This is a more natural fit for job satisfaction, where the gap between, say, a score of 3 and 4 may not carry the same meaning as the gap between 7 and 8.</p>
+<p>McFadden&#x27;s Pseudo R² was 0.0337 for the model with only individual predictors, 0.0198 for the model with only cluster membership, and 0.0488 for the model including both. The pattern of results is consistent with the main analysis: cluster membership alone cannot sufficiently predict job satisfaction, but combining it with individual-level predictors improves model fit.</p>
+<figure id="figure-12"><button type="button" aria-label="Enlarge Figure 12"><img src="figures/paper/fig12-ordinal-logit.png" alt="Figure 12: Robustness Check: Ordinal Logistic Regression"></button><figcaption>Figure 12: Robustness Check: Ordinal Logistic Regression</figcaption></figure>
+<h4>4.4.4 0-1 Normalization</h4>
+<p>As an additional robustness check, the clustering procedure was rerun using 0–1 min-max normalization instead of the country-within z-score standardization used in the main analysis, with the same k = 5. Under 0–1 normalization, the cluster-only specification performed worse (R² ≈ 0.03 vs. 0.08 in the baseline), and the improvement from Spec A to Spec C was smaller (e.g., R² increased from approximately 0.11 to 0.12, compared with 0.11 to 0.16 in the baseline). However, these results do not alter the substantive conclusions of this analysis. This normalization check indicates that worker typologies should be interpreted not as fixed, definitive classifications, but as useful yet preprocessing-sensitive indicators that summarize working conditions.</p>
+<figure id="figure-13"><button type="button" aria-label="Enlarge Figure 13"><img src="figures/paper/fig13-minmax.png" alt="Figure 13: Robustness Check: 0-1 Normalization"></button><figcaption>Figure 13: Robustness Check: 0-1 Normalization</figcaption></figure>
+<h2 id="evaluation">5. Evaluation</h2>
+<h3>5.1 Model Performance</h3>
+<p>Regarding model performance, Spec C—the model combining cluster membership with individual-level predictors—consistently yielded the best results. Specifically, Spec C reduced both RMSE and MAE compared with Spec A, while also increasing R².</p>
+<p>However, even the best-performing specification (Spec C) explains only about 16% of the variance in job satisfaction. The remaining variance likely reflects factors outside the scope of the model, including unobserved individual traits such as personality and expectations, as well as the inherent noise in self-reported satisfaction measures. The improvement from Spec A to Spec C, while consistent across model classes, is modest in absolute terms. Furthermore, since flexible models such as Random Forest and XGBoost did not substantially outperform linear models, the predictable component of job satisfaction appears to be driven primarily by additive relationships rather than strong nonlinear structures.</p>
+<h3>5.2 Answer to the Research Question</h3>
+<p>As shown in Section 4.2, cluster membership alone does not sufficiently predict job satisfaction, but provides modest complementary information when combined with individual-level predictors. This pattern holds across all model specifications and robustness checks. It should be noted, however, that the predictive gain from adding cluster membership is small. As reported in supplementary analyses, adding autonomy and job security directly to the prediction model yielded a higher R² (0.182) than the two-stage design (0.16), confirming that compressing these variables into cluster membership comes at a predictive cost.</p>
+<p>The main value of the two-stage approach lies not in prediction but in interpretation. The cluster-specific OLS results (Section 4.3.1) show that the association between predictors and job satisfaction varies across worker types — for example, the effect of gross pay and exhaustion differs in magnitude across clusters. These patterns would not be visible in a single pooled model. In this sense, worker typologies serve as a useful descriptive tool for revealing how working conditions interact, even if they do not substantially improve predictive accuracy.</p>
+<h3>5.3 Methodological Reservations</h3>
+<p>While a two-stage design avoids circularity by separating clustering variables from predictor variables, it does not maximize predictive performance because it aggregates important information—such as autonomy and job insecurity—into cluster membership. Furthermore, the results of 0–1 normalization indicate that the interpretation of clustering is sensitive to preprocessing to some extent. Therefore, worker typologies should be interpreted as analytical constructs that summarize working conditions, rather than as fixed or inherent categories.</p>
+<h2 id="reflections">6. Reflections</h2>
+<h3>6.1 Substantive Lessons</h3>
+<p>The most important finding of this study is that job satisfaction is not accounted for by a single factor, but is associated with a combination of multiple working conditions. In particular, the results suggest that perceived and qualitative aspects of work—such as autonomy, job variety, post-work fatigue, and work–family conflict—are more strongly associated with satisfaction than objective factors such as the length of working hours.</p>
+<p>Cluster-specific analyses further indicate that the relationship between predictors and job satisfaction varies across worker types. For example, post-work fatigue and work–family conflict are negatively associated with satisfaction in all clusters, but the magnitude of these effects differs across groups and is particularly pronounced among shift and service-type workers. By contrast, in clusters characterized by high autonomy, job satisfaction remains relatively high even in the presence of long working hours and irregular schedules, suggesting that discretion may partially offset the perceived burden of such conditions.</p>
+<p>The role of wages also varies across clusters and satisfaction levels, as discussed in Section 4.3.3. This suggests that the effect of wages depends not simply on dissatisfaction itself, but on the specific working conditions under which that dissatisfaction arises.</p>
+<h3>6.2 Learning Process</h3>
+<p>Through this project, I gained experience in carrying out the entire analytical process in data science, from data preprocessing to model selection, evaluation, and interpretation of results. What struck me most was the importance of matching the model to the nature of the data. For example, initially I treated job satisfaction as a continuous outcome and used OLS as a baseline. Through feedback, I reconsidered this choice and added ordinal logistic regression, which better reflects the structure of the variable. This experience taught me that model selection is not just a technical step but requires careful attention to what the data actually represents.</p>
+<p>I also learned that low predictive accuracy is not necessarily a failure. When the outcome is inherently subjective and noisy, properly identifying the sources of that noise — such as unobserved personality traits or the limitations of self-reported data — is itself an important part of the analysis.</p>
+<h3>6.3 Future Directions</h3>
+<p>Future research should focus, first and foremost, on further identifying the factors that influence job satisfaction. While this analysis suggests that subjective factors are important, it does not include variables such as psychological traits or values; therefore, incorporating these factors is expected to improve the explanatory power of the model.</p>
+<p>Furthermore, there is room for improvement in the treatment of variables such as occupational classification and job duties, and future work could attempt to construct a more refined worker typology. Additionally, given that clustering results depend on preprocessing and variable selection, it is important to conduct comparisons using different specifications.</p>
+<h2 id="references">References</h2>
+<p>Viñas-Bardolet, Torrent-Sellens and Guillen-Royo. (2020). Knowledge Workers and Job Satisfaction: Evidence from Europe. Journal of the Knowledge Economy, 2020-03,Vol.11(1), p.256-280</p>
+<p>European Social Survey (ESS). (2010). European Social Survey Round 5 Data. European Social Survey ERIC. Retrieved February 1, 2026, from <a href="https://www.europeansocialsurvey.org/">https://www.europeansocialsurvey.org/</a></p>
+<h3>Note:</h3>
+<p>- ChatGPT (OpenAI, GPT-5.4) was used for assistance with debugging and clarification of specific coding issues.</p>
+<p>- DeepL and Grammarly were used selectively to assist with language refinement.</p>
+</article></main>
+<footer><a href="#top">Back to top</a></footer>
+<dialog aria-label="Enlarged figure"><button type="button">Close</button><div><img alt=""></div></dialog>
+<script>
+const viewer = document.querySelector('dialog');
+document.querySelectorAll('figure button').forEach(button => {
+  button.onclick = () => {
+    const pic = viewer.querySelector('img');
+    pic.src = button.firstElementChild.src;
+    pic.alt = button.firstElementChild.alt;
+    viewer.showModal();
+    viewer.querySelector('div').scrollTo(0,0);
+  };
+});
+viewer.querySelector('button').onclick = () => viewer.close();
+</script>
+</body></html>

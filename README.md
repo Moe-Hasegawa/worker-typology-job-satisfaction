@@ -1,4 +1,7 @@
 # Beyond Wages and Hours: Worker Typologies and Job Satisfaction in Europe
+
+[Full paper in English (HTML)](index.html) · [日本語全文（HTML）](ja.html) · [日本語の概要と再現手順](README.ja.md)
+
 ### A Two-Stage Machine Learning Approach Using the European Social Survey
 
 Replication materials for the paper *"Beyond Wages and Hours: Worker Typologies and Job Satisfaction in Europe — A Two-Stage Machine Learning Approach Using the European Social Survey"* by Moe Hasegawa (2026).
